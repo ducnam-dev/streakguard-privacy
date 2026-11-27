@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chính Sách Quyền Riêng Tư (Privacy Policy) - StreakGuard</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; color: #222; max-width: 820px; margin: 0 auto; padding: 20px; }
+        h1 { color: #C0392B; border-bottom: 2px solid #FDECEC; padding-bottom: 10px; }
+        h2 { color: #A93226; margin-top: 26px; }
+        h3 { color: #333; margin-top: 16px; }
+        .highlight { background: #FFF8E1; border-left: 4px solid #E65100; padding: 12px 16px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        footer { margin-top: 40px; border-top: 1px solid #EEE; padding-top: 20px; font-size: 13px; color: #666; }
+    </style>
+</head>
+<body>
+
+    <h1>Chính Sách Quyền Riêng Tư / Privacy Policy</h1>
+    <p><strong>Ứng dụng:</strong> StreakGuard</p>
+    <p><strong>Nhà phát triển:</strong> Nam Trần (TikTok: &commat;namtran845)</p>
+    <p><strong>Email liên hệ:</strong> <a href="mailto:trannaml91920@gmail.com">trannaml91920@gmail.com</a></p>
+    <p><strong>Ngày cập nhật gần nhất:</strong> 27 tháng 11, 2026</p>
+
+    <div class="highlight">
+        <strong>Tóm tắt minh bạch:</strong> Nhà phát triển StreakGuard <strong>không</strong> vận hành máy chủ riêng để thu thập, lưu trữ hay bán nội dung tin nhắn của bạn. Mọi dữ liệu theo dõi chuỗi hoạt động cục bộ trên thiết bị. Tuy nhiên, ứng dụng có tích hợp <strong>Google Mobile Ads (AdMob)</strong> và <strong>Google Play Billing</strong>; SDK quảng cáo của Google có tự động thu thập và chia sẻ một số dữ liệu kỹ thuật theo chính sách bảo mật và an toàn dữ liệu của Google Play (chi tiết ở Mục 3 bên dưới).
+    </div>
+
+    <h2>1. Phạm Vi Ứng Dụng Được Hỗ Trợ &amp; Dữ Liệu Xử Lý Cục Bộ</h2>
+    <p>StreakGuard hỗ trợ người dùng theo dõi thời gian giữ chuỗi tin nhắn từ các ứng dụng nhắn tin / mạng xã hội video ngắn tương thích (cụ thể là <strong>TikTok</strong>) thông qua các quyền hệ thống Android:</p>
+
+    <h3>1.1. Quyền Truy Cập Thông Báo (NotificationListenerService)</h3>
+    <ul>
+        <li><strong>Dữ liệu được đọc:</strong> Khi có thông báo đến từ ứng dụng được hỗ trợ, dịch vụ <code>LogNotificationService</code> chỉ đọc <strong>tên người gửi hoặc tên nhóm chat</strong> (<code>Notification.EXTRA_TITLE</code> / <code>EXTRA_CONVERSATION_TITLE</code>), <strong>thời gian thông báo</strong> và trích xuất <strong>nút Trả lời nhanh hệ thống</strong> (<code>RemoteInput</code> / <code>actionIntent</code>).</li>
+        <li><strong>Nội dung tin nhắn:</strong> Ứng dụng <strong>không</strong> đọc phần nội dung tin nhắn (<code>EXTRA_TEXT</code>, <code>EXTRA_BIG_TEXT</code>, <code>EXTRA_MESSAGES</code>), không ghi log lịch sử trò chuyện và không gửi nội dung tin nhắn ra bên ngoài thiết bị.</li>
+        <li><strong>Lưu tạm trong RAM:</strong> Các thông báo vừa bắt được và nút Trả lời nhanh chỉ giữ tạm thời trong bộ nhớ RAM (<code>ReplyCache</code>) của tiến trình ứng dụng để phục vụ nút bấm thủ công của bạn. Dữ liệu RAM này sẽ bị xóa khi tiến trình ứng dụng dừng, khi thiết bị khởi động lại, hoặc khi bạn bấm xóa/tắt thông báo đó. <em>(Lưu ý: Việc vuốt đóng cửa sổ ứng dụng có thể chưa dừng ngay tiến trình nếu dịch vụ nền của hệ thống hoặc Đốm lửa nổi vẫn đang chạy).</em></li>
+        <li><strong>Chủ động bấm nút:</strong> Ứng dụng chỉ gửi phản hồi nhanh (hoặc sao chép câu mẫu vào <strong>Clipboard</strong> cục bộ và mở ứng dụng đích để bạn tự dán khi hệ thống không hỗ trợ trả lời trực tiếp) khi bạn <strong>chủ động bấm nút</strong>.</li>
+    </ul>
+
+    <h3>1.2. Dữ Liệu Lưu Cục Bộ Trên Thiết Bị (Room Database &amp; DataStore)</h3>
+    <ul>
+        <li><strong>Cơ sở dữ liệu Room (<code>streak_guard.db</code>):</strong> Lưu danh sách chuỗi bạn đã tự tạo hoặc ghim, gồm: tên hiển thị/biệt danh, ID tài khoản bạn nhập, tên người gửi đã liên kết, phân loại cá nhân/nhóm, số ngày chuỗi và các mốc thời gian đếm ngược ước lượng.</li>
+        <li><strong>Preferences DataStore (<code>streak_guard_prefs</code>):</strong> Lưu kho câu trả lời tùy biến, danh sách người gửi bị bạn chặn thông báo, tùy chọn giao diện đốm lửa/lịch hiển thị/ngôn ngữ, số lượt phản hồi miễn phí còn lại và cờ trạng thái gói VIP (<code>is_vip_purchased</code>). Ứng dụng <strong>không</strong> lưu số thẻ, thông tin ngân hàng hay mã giao dịch (<code>purchaseToken</code>) trong bộ nhớ nội bộ.</li>
+    </ul>
+
+    <h2>2. Các Quyền Hệ Thống Khác &amp; Tính Chính Xác Nhắc Nhở</h2>
+    <ul>
+        <li><strong>Hiển thị trên ứng dụng khác (<code>SYSTEM_ALERT_WINDOW</code>) &amp; Dịch vụ nền (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> Dùng để hiển thị bong bóng Đốm Lửa Nổi theo dõi đếm ngược và cho phép bạn chủ động bấm trả lời nhanh khi đang dùng ứng dụng khác. Bạn có thể bật hoặc tắt tính năng này bất kỳ lúc nào trong phần Cài đặt.</li>
+        <li><strong>Quyền gửi thông báo (<code>POST_NOTIFICATIONS</code>):</strong> Trên Android 13 trở lên, ứng dụng xin quyền này để hiển thị cảnh báo giữ chuỗi và thông báo trạng thái dịch vụ Đốm Lửa Nổi.</li>
+        <li><strong>Báo thức ước lượng:</strong> Chức năng nhắc nhở sử dụng <code>AlarmManager.setAndAllowWhileIdle</code> để giảm hao pin, do đó thời điểm thông báo có thể đến trễ vài phút khi thiết bị đang ở chế độ Doze/tiết kiệm pin.</li>
+    </ul>
+
+    <h2>3. SDK Bên Thứ Ba: Thu Thập &amp; Chia Sẻ Dữ Liệu (Google AdMob &amp; Play Billing)</h2>
+    <p>Các dịch vụ bên thứ ba được tích hợp trong ứng dụng bao gồm:</p>
+    <ul>
+        <li><strong>Google Mobile Ads SDK (AdMob) &amp; UMP Consent SDK:</strong> Gói Miễn phí có tùy chọn xem video quảng cáo tặng thưởng. Để hiển thị quảng cáo, đo lường và bảo vệ chống gian lận, <strong>Google AdMob tự động thu thập và chia sẻ</strong> với Google cùng các đối tác quảng cáo những nhóm dữ liệu sau:
+            <ul>
+                <li><strong>Vị trí gần đúng (thông qua địa chỉ IP)</strong></li>
+                <li><strong>Mã nhận dạng thiết bị / tài khoản (Device or other IDs)</strong>, bao gồm Mã quảng cáo Android (Advertising ID) và App Set ID <em>(đây là mã định danh có thể đặt lại trong Cài đặt thiết bị)</em></li>
+                <li><strong>Hoạt động tương tác trong ứng dụng (App interactions)</strong> liên quan đến lượt xem và tương tác quảng cáo</li>
+                <li><strong>Thông tin chẩn đoán kỹ thuật (Diagnostics)</strong> phục vụ phân tích hiệu năng và ổn định quảng cáo</li>
+            </ul>
+            <strong>Mục đích sử dụng:</strong> Quảng cáo/tiếp thị, phân tích hiệu năng và phòng chống gian lận. Ứng dụng không vận hành máy chủ riêng, không chứa liên kết HTTP không mã hóa trong mã nguồn và không bật <code>usesCleartextTraffic</code>; việc mã hóa truyền tải của SDK bên thứ ba tuân theo cấu hình bảo mật nền tảng Android và hạ tầng của Google. Ứng dụng tích hợp Google User Messaging Platform (UMP) SDK để kiểm tra và yêu cầu sự đồng ý trước khi khởi tạo hoặc tải quảng cáo.
+        </li>
+        <li><strong>Google Play Billing:</strong> Mọi giao dịch mua gói VIP (mua một lần hoặc gói gia hạn) đều do Google Play xử lý trực tiếp. Ứng dụng chỉ truy vấn lại trạng thái quyền lợi hợp lệ từ Google Play để mở khóa tính năng.</li>
+    </ul>
+    <p>Tham khảo thêm: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư của Google</a>.</p>
+
+    <h2>4. Bảo Vệ, Sao Lưu, Thời Gian Lưu Trữ &amp; Cách Xóa Dữ Liệu</h2>
+    <ul>
+        <li><strong>Không sao lưu tự động lên đám mây / không chuyển giữa hai máy:</strong> Ứng dụng cấu hình <code>allowBackup="false"</code> và loại trừ cơ sở dữ liệu Room cùng tệp DataStore khỏi quy tắc sao lưu và truyền dữ liệu thiết bị (<code>dataExtractionRules</code> / <code>fullBackupContent</code>). Điều này đồng nghĩa khi bạn <strong>gỡ cài đặt ứng dụng hoặc chuyển sang thiết bị mới, danh sách chuỗi, hạn mức dùng thử/lượt trả lời cục bộ và cài đặt sẽ bị xóa và không tự khôi phục sang máy mới</strong> (riêng gói VIP đã mua trên tài khoản Google Play vẫn có thể khôi phục qua nút <em>"Khôi phục gói mua"</em>).</li>
+        <li><strong>Thời gian lưu &amp; quyền xóa dữ liệu của bạn:</strong>
+            <ul>
+                <li>Dữ liệu RAM tự mất khi tiến trình dừng hoặc bạn xóa thông báo trong app.</li>
+                <li>Dữ liệu Room &amp; DataStore giữ trên máy cho đến khi bạn xóa từng chuỗi/bỏ chặn trong app, chọn <em>Xóa dữ liệu ứng dụng</em> trong Cài đặt Android, hoặc gỡ cài đặt ứng dụng.</li>
+                <li>Bạn có thể đặt lại hoặc tắt cá nhân hóa Mã quảng cáo bất kỳ lúc nào trong phần <em>Cài đặt Android → Google → Quảng cáo</em>.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>5. Quyền Riêng Tư Của Trẻ Em</h2>
+    <p>StreakGuard hướng đến người dùng từ <strong>13 tuổi trở lên</strong> (phù hợp với độ tuổi sử dụng các nền tảng nhắn tin/mạng xã hội phổ biến và khai báo đối tượng trên Google Play) và không hướng tới trẻ em dưới 13 tuổi. Chúng tôi không chủ ý thu thập thông tin cá nhân từ trẻ em dưới 13 tuổi; nếu phát hiện trẻ em dưới độ tuổi quy định sử dụng hoặc cung cấp dữ liệu, vui lòng liên hệ email bên dưới để được hỗ trợ xử lý.</p>
+
+    <h2>6. Tuyên Bố Độc Lập &amp; Liên Hệ</h2>
+    <p><strong>Tuyên bố độc lập:</strong> StreakGuard là ứng dụng tiện ích độc lập do nhà phát triển cá nhân xây dựng, <strong>không liên kết, không được ủy quyền, tài trợ hay đại diện cho TikTok hoặc ByteDance Ltd</strong>. Mọi nhãn hiệu thương mại thuộc quyền sở hữu của chủ sở hữu tương ứng.</p>
+    <ul>
+        <li><strong>Email hỗ trợ &amp; yêu cầu về quyền riêng tư:</strong> <a href="mailto:trannaml91920@gmail.com">trannaml91920@gmail.com</a></li>
+        <li><strong>Kênh hỗ trợ người dùng (TikTok):</strong> &commat;namtran845</li>
+    </ul>
+
+    <footer>
+        <p>&copy; 2026 StreakGuard. Cập nhật ngày 27/11/2026.</p>
+    </footer>
+
+</body>
+</html>
